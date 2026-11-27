@@ -348,17 +348,46 @@ setTouchEvent(){
         }
     };
 
-    const leftBtn = document.getElementById("btn-left");
-    const rightBtn = document.getElementById("btn-right");
-    const downBtn = document.getElementById("btn-down");
-    const rotateBtn = document.getElementById("btn-rotate");
+    const bindHoldButton = (btn, dx, dy) => {
+        if(!btn) return;
+        let holdTimer = null;
+        let repeatTimer = null;
 
-    if(leftBtn){
-        leftBtn.addEventListener("touchstart", (e) => {
+        const stopHold = () => {
+            clearTimeout(holdTimer);
+            clearInterval(repeatTimer);
+            holdTimer = null;
+            repeatTimer = null;
+        };
+
+        btn.addEventListener("touchstart", (e) => {
             e.preventDefault();
-            moveAction(-1,0);
-        },{passive: false});
+            stopHold();
+            moveAction(dx, dy);
+            holdTimer = setTimeout(() => {
+                repeatTimer = setInterval(() => {
+                    moveAction(dx, dy);
+                }, 90);
+            }, 220);
+        }, {passive: false});
+
+        btn.addEventListener("touchend", stopHold);
+        btn.addEventListener("touchcancel", stopHold);
+    };
+
+    bindHoldButton(document.getElementById("btn-left"), -1, 0);
+    bindHoldButton(document.getElementById("btn-right"), 1, 0);
+    bindHoldButton(document.getElementById("btn-down"), 0, 1);
+
+    const rotateBtn = document.getElementById("btn-rotate");
+    if(rotateBtn){
+        rotateBtn.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            rotateAction();
+        }, {passive: false});
     }
+}
+
     if(rightBtn){
         rightBtn.addEventListener("touchstart",(e) => {
             e.preventDefault();
