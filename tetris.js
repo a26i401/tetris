@@ -387,6 +387,7 @@ setTouchEvent(){
         }, {passive: false});
     }
 }
+}
 
     if(rightBtn){
         rightBtn.addEventListener("touchstart",(e) => {
