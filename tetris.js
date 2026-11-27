@@ -384,6 +384,7 @@ setTouchEvent(){
         },{passive: false});
     }
 }
+}
 
 class Block{
     constructor(x, y, type){
