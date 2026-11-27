@@ -389,33 +389,6 @@ setTouchEvent(){
 }
 }
 
-    if(rightBtn){
-        rightBtn.addEventListener("touchstart",(e) => {
-            e.preventDefault();
-            moveAction(1,0);
-        },{passive: false});
-    }
-    if(downBtn){
-        downBtn.addEventListener("touchstart",(e) => {
-            e.preventDefault();
-            moveAction(0,1);
-        },{passive: false});
-    }
-    if(rotateBtn){
-        rotateBtn.addEventListener("touchstart",(e) => {
-            e.preventDefault();
-            rotateAction();
-        },{passive: false});
-    }
-    if(this.mainCanvas){
-        this.mainCanvas.addEventListener("touchstart",(e) => {
-            e.preventDefault();
-            rotateAction();
-        },{passive: false});
-    }
-}
-}
-
 class Block{
     constructor(x, y, type){
         this.x = x
