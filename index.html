@@ -227,12 +227,20 @@
           }
         }
 @media (max-width: 600px) {
+  html,
   body {
-    display: block;
-    min-height: 100dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 12px 8px 24px;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
     box-sizing: border-box;
   }
 
@@ -244,7 +252,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
   }
 
   #start-screen,
@@ -258,6 +266,7 @@
     padding: 16px;
     box-sizing: border-box;
     overflow-y: auto;
+    touch-action: auto;
   }
 
   #game-title {
@@ -277,8 +286,8 @@
   }
 
   #main-canvas {
-    width: 260px;
-    height: 520px;
+    width: 220px;
+    height: 440px;
     order: 1;
   }
 
@@ -296,13 +305,20 @@
 
   #msgx3 {
     order: 2;
-    margin-top: 6px;
+    font-size: 15px;
+    margin-top: 2px;
   }
 
   #next-canvas {
     order: 3;
-    width: 120px;
-    height: 120px;
+    width: 88px;
+    height: 88px;
+  }
+
+  #msgx2,
+  #msg1 {
+    font-size: 15px;
+    line-height: 1.2;
   }
 
   #msgx2 {
@@ -315,14 +331,23 @@
 
   #pause-btn {
     order: 6;
-    width: 160px;
+    width: 132px;
+    padding: 6px 14px;
+    font-size: 16px;
   }
 
   #touch-controls {
     display: flex;
     justify-content: center;
-    gap: 16px;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  #touch-controls button {
+    width: 60px;
+    height: 48px;
+    font-size: 22px;
+    border-radius: 12px;
   }
 }
       </style>
@@ -367,6 +392,7 @@
       <button type="button" id="btn-left">←</button>
       <button type="button" id="btn-down">↓</button>
       <button type="button" id="btn-right">→</button>
+      <button type="button" id="btn-rotate">↻</button>
      </div>
     <script src="tetris.js"></script>
   </body>

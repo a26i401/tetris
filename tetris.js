@@ -340,9 +340,18 @@ setTouchEvent(){
         }
     };
 
+    const rotateAction = () => {
+        if(this.isPaused) return;
+        if(this.valid(0, 0, 1)){
+            this.mino.rotate();
+            this.drawAll();
+        }
+    };
+
     const leftBtn = document.getElementById("btn-left");
     const rightBtn = document.getElementById("btn-right");
     const downBtn = document.getElementById("btn-down");
+    const rotateBtn = document.getElementById("btn-rotate");
 
     if(leftBtn){
         leftBtn.addEventListener("touchstart", (e) => {
@@ -353,27 +362,27 @@ setTouchEvent(){
     if(rightBtn){
         rightBtn.addEventListener("touchstart",(e) => {
             e.preventDefault();
-        moveAction(1,0);
-    },{passive: false});
+            moveAction(1,0);
+        },{passive: false});
     }
-
     if(downBtn){
         downBtn.addEventListener("touchstart",(e) => {
             e.preventDefault();
             moveAction(0,1);
         },{passive: false});
     }
-        if(this.mainCanvas){
-    this.mainCanvas.addEventListener("touchstart",(e) => {
-        e.preventDefault();
-        if(this.isPaused) return;
-        if(this.valid(0, 0, 1)){
-            this.mino.rotate();
-            this.drawAll();
-        }
-    },{passive: false});
-}
-}
+    if(rotateBtn){
+        rotateBtn.addEventListener("touchstart",(e) => {
+            e.preventDefault();
+            rotateAction();
+        },{passive: false});
+    }
+    if(this.mainCanvas){
+        this.mainCanvas.addEventListener("touchstart",(e) => {
+            e.preventDefault();
+            rotateAction();
+        },{passive: false});
+    }
 }
 
 class Block{
