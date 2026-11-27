@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>テトリス</title>
+      <style>
+      body{
+        background-image:linear-gradient(to top,#1395ff 0%, #0cbaff 10%, #92ffef 50%, #e0ffff 70%);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+}
+
+#game-wrapper{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+        #container{ 
+         
+          position: relative;
+          width:700px;
+          height: 646px;
+          transform-origin: center center;
+          flex-shrink: 0;
+         
+
+        }
+        #start-screen {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(255, 255, 255, 0.75);  /*半透明で背景を見せる*/
+          backdrop-filter: blur(5px);   /*背景をぼかす*/
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          z-index: 10; /*前面に表示*/
+          border-radius: 8px;
+          transition: opacity 0.4s ease;
+        }
+
+ #gameover-screen {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(255, 255, 255, 0.85);  /*半透明で背景を見せる*/
+          backdrop-filter: blur(5px);   /*背景をぼかす*/
+          display: none;
+          opacity: 0;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          z-index: 20; /*前面に表示*/
+          border-radius: 8px;
+          transition: opacity 0.4s ease;
+        }
+
+        #game-title{
+          font-size: 64px;
+          font-weight: 900;
+          letter-spacing: 8px;
+          margin-bottom: 40px;
+
+          background: linear-gradient(to bottom,#ff389f 20%,#94cfff 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.15));
+        }
+        
+        #gameover-title {
+        font-size: 56px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-top: 0;
+        margin-bottom: 16px;
+        background: linear-gradient(to bottom, #ff0055 20%, #ff94fb 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.15));
+      }
+
+ #img-howto {
+        max-width: 280px;
+        height: auto;
+        margin-bottom: 25px;
+      }
+
+ #start-btn {
+          
+          position: absolute;
+          left: 350px;
+          bottom: 0;
+          width: 180px;
+          text-align: center;
+          font-size: 20px;
+          color: #f9fafa;
+          text-decoration: none;
+          font-weight: bold;
+          padding: 10px 24px;
+          border:none;
+          border-radius: 4px;
+          background-image: linear-gradient(to top, #ff389f 0%, #ff94fb 100%);
+          transition: .5s;
+          background-size: 200%;
+
+        }
+        /*スタートボタン*/
+        #start-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(255, 56, 159, 0.6);
+      }
+
+
+
+        #main-canvas{ 
+          background-image: linear-gradient(to top, #fff5fc 25%,  #f6d4ff 80%,#ff94fb 105%);
+        }
+
+        #next-canvas{ 
+          background-image: linear-gradient(to top, #fff5fc 10%, #fdb6ff 100%);
+          position: absolute; 
+          top: 40px;
+          left:400px;
+        }
+
+       
+
+        #pause-btn {
+          
+          position: absolute;
+          left: 400px;
+          top: 315px;
+          width: 168px;
+          text-align: center;
+          font-size: 20px;
+          color: #f9fafa;
+          text-decoration: none;
+          font-weight: bold;
+          padding: 10px 20px;
+          border:none;
+          border-radius: 4px;
+          background-image: linear-gradient(to top, #3867ff 0%, #94cfff 100%);
+          transition: .5s;
+          background-size: 200%;
+          display: none; /*開始前は表示*/
+          cursor: pointer; /*カーソルがポインターに変わる*/
+        }
+        /*point*/
+        #msg1{
+          position:absolute;
+          color:rgb(255, 0, 140);
+          font-size: 20px;
+          font-weight: bold;
+          top:260px;
+          left:400px;
+          display: none; /*スタート前は非表示*/
+        }
+        /*time*/
+        #msgx2{
+           position: absolute;
+          color: #ff008c;
+          font-size: 20px;
+          font-weight: bold;
+          top: 220px;
+          left: 400px;
+          display: none; /*スタート前は非表示*/
+        }
+
+         /*next*/
+        #msgx3{
+           position: absolute;
+          color: #ff008c;
+          font-size: 20px;
+          font-weight: bold;
+          top: 10px;
+          left: 400px;
+        }
+        #ranking-area{
+          margin: 10px 0 18px;
+          padding: 10px 24px;
+          background: rgba(255, 255, 255, 0.65);
+          border-radius: 8px;
+          text-align: left;
+        }
+        #ranking-area h3{
+          margin: 0 0 6px;
+          font-size: 16px;
+          text-align: center;
+          color: #ff008c;
+        }
+
+        #ranking-list{
+          margin: 0;
+          padding-left: 20px;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+          
+        #touch-controls{
+          display: none; /*パソコンでは非表示*/
+          justify-content: center;
+          gap: 16px;
+          margin-top: 12px;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+
+        /*スマホで表示*/
+        @media (pointer: coarse) {
+          #touch-controls{
+            display: flex;
+          }
+        }
+
+        #touch-controls button{
+          width: 68px;
+          height: 54px;
+          font-size: 24px;
+          font-weight: bold;
+          border: none;
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.85);
+          color: #ff008c;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+          touch-action: manipulation;
+        }
+
+        #main-canvas{
+          touch-action: manipulation;
+        }
+      </style>
+  </head>
+  <body >
+
+    <div id="container">
+      <!--スタート画面 -->
+      <div id="start-screen">
+        <h1 id="game-title">TETRIS</h1>
+        <img id="img-howto" src="images/howto.png">
+        <button id="start-btn">START</button>
+      </div>
+
+      <!-- ゲームオーバー　-->
+       <div id ="gameover-screen">
+        <h2 id="gameover-title">GAME OVER</h2>
+        <p id="final-score">SCORE: 0</p>
+        <p id="final-time">TIME: 00:00</p>
+
+        <div id="ranking-area">
+          <h3>RANKING</h3>
+          <ol id="ranking-list"></ol>
+        </div>
+
+        <button id="retry-btn">RETRY</button>
+        <button id="title-btn">TITLE</button>
+       </div>
+       
+      <!-- ゲーム本体 -->
+      <canvas id="main-canvas"></canvas>
+        <canvas id="next-canvas"></canvas>
+        
+        <button id="pause-btn"> PAUSE</button>
+        <span id="msg1"class="msg">POINT</span>
+        <span id= "msgx2">TIME</span>
+        <span id= "msgx3">NEXT</span>
+    </div>
+
+    <!-- スマホ・タッチ操作ボタン-->
+     <div id="touch-controls">
+      <button type="button" id="btn-left">←</button>
+      <button type="button" id="btn-down">↓</button>
+      <button type="button" id="btn-right">→</button>
+     </div>
+    <script src="tetris.js"></script>
+  </body>
+</html>
